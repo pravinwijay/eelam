@@ -1,65 +1,68 @@
 import Image from "next/image";
+import { MoveRight, Landmark, Sprout, Sparkles, Flame } from "lucide-react";
+import Link from "next/link";
+import { SectionTransition } from "@/components/features/SectionTransition";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-col items-center">
+      {/* Hero Section */}
+      <section className="relative w-full min-h-[85vh] flex flex-col items-center justify-center px-4 md:px-0 bg-white overflow-hidden">
+        {/* Subtle Background Gradient */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gray-50 via-white to-white opacity-60 pointer-events-none" />
+
+        <div className="max-w-4xl text-center space-y-8 z-10">
+          <SectionTransition>
+            <span className="inline-block py-1 px-3 rounded-full bg-gray-100 text-xs font-semibold uppercase tracking-wide text-gray-800 mb-6">
+              Histoire & Mémoire
+            </span>
+            <h1 className="text-5xl md:text-8xl font-black text-foreground tracking-tighter leading-[0.9]">
+              L'Histoire des <br />
+              <span className="text-primary">Tamouls d'Eelam</span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed mt-6">
+              Une exploration interactive de l'héritage, de la spiritualité et des événements qui ont façonné une nation.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+              <Link
+                href="/ancient-history"
+                className="group flex items-center justify-center gap-2 bg-foreground text-white px-8 py-4 rounded-full font-medium hover:bg-black transition-all"
+              >
+                Découvrir l'Histoire
+                <MoveRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </SectionTransition>
+        </div>
+      </section>
+
+      {/* Modern Grid Introduction */}
+      <section className="w-full max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 items-center">
+        <SectionTransition>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Une identité marquée par le temps.</h2>
+          <p className="text-gray-600 text-lg leading-relaxed">
+            Au-delà des frontières et des conflits, découvrez la richesse d'une culture millénaire.
+            Des temples de l'antiquité aux luttes contemporaines, chaque époque raconte une histoire de résilience.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="aspect-square bg-gray-50 hover:bg-gray-100 transition-colors rounded-2xl flex items-center justify-center text-4xl border border-gray-100">
+              <Landmark className="w-10 h-10 text-gray-700" strokeWidth={1.5} />
+            </div>
+            <div className="aspect-square bg-primary/5 hover:bg-primary/10 transition-colors rounded-2xl flex items-center justify-center text-4xl border border-primary/10">
+              <Sprout className="w-10 h-10 text-primary" strokeWidth={1.5} />
+            </div>
+            <div className="aspect-square bg-gray-900 text-white rounded-2xl flex items-center justify-center text-4xl shadow-xl">
+              <Sparkles className="w-10 h-10 text-yellow-500" strokeWidth={1.5} />
+            </div>
+            <div className="aspect-square bg-gray-50 hover:bg-gray-100 transition-colors rounded-2xl flex items-center justify-center text-4xl border border-gray-100">
+              <Flame className="w-10 h-10 text-orange-500" strokeWidth={1.5} />
+            </div>
+          </div>
+        </SectionTransition>
+      </section>
     </div>
   );
 }
